@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Studio Admin{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'gallery/css/studio.css' %}">
+</head>
+<body>
+    <header class="studio-header">
+        <a class="studio-brand" href="{% url 'studio_dashboard' %}">
+            <span>Manisa</span>
+        </a>
+        <nav class="studio-nav" aria-label="پنل مدیریت">
+            <a href="{% url 'studio_dashboard' %}">آثار</a>
+            <a href="{% url 'studio_artwork_create' %}">افزودن اثر</a>
+            <a href="{% url 'home' %}" target="_blank" rel="noreferrer">مشاهده سایت</a>
+        </nav>
+    </header>
+
+    <main class="studio-main">
+        {% if messages %}
+            <div class="message-list" aria-live="polite">
+                {% for message in messages %}
+                    <p class="message message--{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

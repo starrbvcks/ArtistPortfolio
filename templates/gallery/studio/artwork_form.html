@@ -1,0 +1,106 @@
+{% extends "gallery/studio/base.html" %}
+
+{% block title %}{{ page_title }} | Studio Admin{% endblock %}
+
+{% block content %}
+    <section class="form-header">
+        <div>
+            <p class="eyebrow">Artwork Details</p>
+            <h1>{{ page_title }}</h1>
+        </div>
+        <a class="secondary-action" href="{% url 'studio_dashboard' %}">بازگشت</a>
+    </section>
+
+    <form class="artwork-form" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <section class="editor-layout">
+            <aside class="editor-preview">
+                <div class="preview-panel">
+                    {% if artwork and artwork.image %}
+                        <img id="image-preview" src="{{ artwork.image.url }}" alt="{{ artwork.title }}">
+                    {% else %}
+                        <div id="image-placeholder" class="preview-placeholder">
+                            <span>Artwork Preview</span>
+                        </div>
+                        <img id="image-preview" src="" alt="" hidden>
+                    {% endif %}
+                </div>
+                <div class="upload-box">
+                    <label for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+                    {{ form.image }}
+                    {% if form.image.errors %}
+                        <small class="field-error">{{ form.image.errors|striptags }}</small>
+                    {% endif %}
+                </div>
+            </aside>
+
+            <section class="editor-fields">
+                <div class="form-card">
+                    <p class="card-kicker">Basic Info</p>
+                    <div class="form-grid">
+                        {% for field in form %}
+                            {% if field.name != "image" and field.name != "featured" and field.name != "is_visible" and field.name != "description" %}
+                                <div class="field-block">
+                                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.errors %}
+                                        <small class="field-error">{{ field.errors|striptags }}</small>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <p class="card-kicker">Description</p>
+                    <div class="field-block">
+                        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <small class="field-error">{{ form.description.errors|striptags }}</small>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-card toggle-card">
+                    <label class="switch-row" for="{{ form.is_visible.id_for_label }}">
+                        {{ form.is_visible }}
+                        <span>
+                            <strong>{{ form.is_visible.label }}</strong>
+                        </span>
+                    </label>
+                    <label class="switch-row" for="{{ form.featured.id_for_label }}">
+                        {{ form.featured }}
+                        <span>
+                            <strong>{{ form.featured.label }}</strong>
+                        </span>
+                    </label>
+                </div>
+            </section>
+        </section>
+
+        <div class="form-actions">
+            <button class="primary-action" type="submit">{{ submit_label }}</button>
+            <a class="secondary-action" href="{% url 'studio_dashboard' %}">انصراف</a>
+        </div>
+    </form>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        const imageInput = document.querySelector('input[type="file"][name="image"]');
+        const preview = document.querySelector("#image-preview");
+        const placeholder = document.querySelector("#image-placeholder");
+
+        if (imageInput && preview) {
+            imageInput.addEventListener("change", () => {
+                const file = imageInput.files && imageInput.files[0];
+                if (!file) return;
+                preview.src = URL.createObjectURL(file);
+                preview.hidden = false;
+                if (placeholder) placeholder.hidden = true;
+            });
+        }
+    </script>
+{% endblock %}

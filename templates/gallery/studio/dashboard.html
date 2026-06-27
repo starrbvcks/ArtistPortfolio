@@ -1,0 +1,64 @@
+{% extends "gallery/studio/base.html" %}
+
+{% block title %}مدیریت آثار | Studio Admin{% endblock %}
+
+{% block content %}
+    <section class="studio-hero">
+        <div class="hero-copy">
+            <h1>پنل مدیریت آثار</h1>
+            <p class="studio-summary">{{ artworks|length }} اثر · {{ visible_count }} در سایت · {{ hidden_count }} مخفی</p>
+        </div>
+        <div class="hero-actions">
+            <a class="primary-action" href="{% url 'studio_artwork_create' %}">افزودن اثر</a>
+            <a class="secondary-action" href="{% url 'home' %}" target="_blank" rel="noreferrer">دیدن سایت</a>
+        </div>
+    </section>
+
+    <section class="section-title">
+        <h2>لیست نقاشی‌ها</h2>
+    </section>
+
+    {% if artworks %}
+        <section class="manager-grid" aria-label="لیست آثار">
+            {% for artwork in artworks %}
+                <article class="manager-card {% if not artwork.is_visible %}manager-card--hidden{% endif %}">
+                    <a class="manager-image" href="{% url 'studio_artwork_edit' artwork.pk %}" aria-label="ویرایش {{ artwork.title }}">
+                        {% if artwork.image %}
+                            <img src="{{ artwork.image.url }}" alt="{{ artwork.title }}">
+                        {% else %}
+                            <span>بدون تصویر</span>
+                        {% endif %}
+                        <small class="{% if artwork.is_visible %}status-visible{% else %}status-hidden{% endif %}">
+                            {% if artwork.is_visible %}Visible{% else %}Hidden{% endif %}
+                        </small>
+                    </a>
+                    <div class="manager-content">
+                        <div class="manager-heading">
+                            <p>{{ artwork.year|default:"بدون سال" }}</p>
+                            <h2>{{ artwork.title }}</h2>
+                            <span>{{ artwork.medium|default:"تکنیک ثبت نشده" }}</span>
+                        </div>
+                        <div class="manager-actions">
+                            <a class="edit-action" href="{% url 'studio_artwork_edit' artwork.pk %}">ویرایش</a>
+                            <form method="post" action="{% url 'studio_artwork_toggle' artwork.pk %}">
+                                {% csrf_token %}
+                                <button type="submit">{% if artwork.is_visible %}مخفی کن{% else %}نمایش بده{% endif %}</button>
+                            </form>
+                            <form method="post" action="{% url 'studio_artwork_delete' artwork.pk %}" onsubmit="return confirm('این اثر حذف شود؟');">
+                                {% csrf_token %}
+                                <button class="danger" type="submit">حذف</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <section class="empty-state">
+            <p class="eyebrow">Empty Gallery</p>
+            <h2>هنوز اثری اضافه نشده است.</h2>
+            <p>اولین تصویر نقاشی را آپلود کنید و عنوان، تکنیک و توضیح کوتاه آن را بنویسید.</p>
+            <a class="primary-action" href="{% url 'studio_artwork_create' %}">افزودن اولین اثر</a>
+        </section>
+    {% endif %}
+{% endblock %}
