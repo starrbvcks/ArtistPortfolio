@@ -1,4 +1,4 @@
-# Manisa Portfolio
+# ArtistPortfolio
 
 A small Django portfolio site for showcasing watercolor artworks.
 
