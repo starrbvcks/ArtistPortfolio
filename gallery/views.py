@@ -21,7 +21,7 @@ ARTWORKS = [
     },
     {
         "title": "Forest Cabin",
-        "fa_title": "کلبه میان درخت‌ها",
+        "fa_title": "کلبه میان درخت ها",
         "year": "2026",
         "medium": "Watercolor and ink",
         "size": "Original artwork",
@@ -30,14 +30,13 @@ ARTWORKS = [
     },
     {
         "title": "Star Girl",
-        "fa_title": "دختر ستاره‌ها",
+        "fa_title": "دختر ستاره ها",
         "year": "2025",
         "medium": "Watercolor illustration",
         "size": "Portrait format",
         "image_url": static("gallery/images/stargirl-enhanced.jpg"),
         "accent": "plum",
     },
-    
     {
         "title": "Blue Door",
         "fa_title": "در آبی",
@@ -88,8 +87,7 @@ def home(request):
         "gallery/home.html",
         {
             "artist_name": "Manisa Studio",
-            "hero_image": static("gallery/images/artist-studio-hero.jpg"),
-            "studio_image": static("gallery/images/artist-table-enhanced.jpg"),
+            "hero_image": static("gallery/images/process-painting-table.png"),
             "artworks": artworks,
         },
     )
@@ -162,7 +160,7 @@ def studio_artwork_toggle(request, pk):
     artwork = get_object_or_404(Artwork, pk=pk)
     artwork.is_visible = not artwork.is_visible
     artwork.save(update_fields=["is_visible"])
-    state = "نمایش داده می‌شود" if artwork.is_visible else "مخفی شد"
+    state = "نمایش داده می شود" if artwork.is_visible else "مخفی شد"
     messages.success(request, f"اثر «{artwork.title}» {state}.")
     return redirect("studio_dashboard")
 
